@@ -1,1 +1,1 @@
-idf_component_register(SRCS "src/i2s_mic.c" "main.c" "src/espnow_trans.c" INCLUDE_DIRS "include" ".") 
+idf_component_register(SRCS "src/i2s_mic.c" "main.c" "src/espnow_trans.c" "src/acoustic_dsp.c" "src/ai_inference.cpp" INCLUDE_DIRS "include" ".") 
