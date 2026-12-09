@@ -1,6 +1,4 @@
-"""
-cut silince and filter white noise in audio
-"""
+
 import pandas as pd
 import os
 os.environ["OMP_NUM_THREADS"] = "1"
@@ -11,18 +9,7 @@ from joblib import Parallel, delayed
 import numpy as np
 import soundfile as sf
 import librosa
-import sys
-TARGET_SR = 16000
-TARGET_WINDOW_DURATION_SEC = 2.0
-WINDOW_SAMPLE = int(TARGET_SR*TARGET_WINDOW_DURATION_SEC)
-HOP_SAMPLE = int(TARGET_SR*1.0)
-
-MIN_DBFS = -50.0
-MAX_CLIP_RATIO = 0.05
-MIN_SNR_DB = 3.0
-MAX_SPECTRAL_FLATNESS = 0.5
-MIN_CRY_BAND_RATIA = 0.85
-MAX_ADULT_RATIO = 0.25
+from Config import TARGET_SR, WINDOW_SAMPLE, HOP_SAMPLE, MIN_DBFS, MAX_CLIP_RATIO, MIN_SNR_DB, MAX_SPECTRAL_FLATNESS, MIN_CRY_BAND_RATIA, MAX_ADULT_RATIO
 Valid = {".wav", ".mp3", ".mp4", ".flac", ".ogg", ".m4a"}
 
 # TẦNG 1: HÀM TÍNH TOÁN CHỈ SỐ CỦA 1 CỬA SỔ
@@ -191,8 +178,8 @@ def Valid_file(Normalized_input_dir: str, windows_output_dir: str| None = None):
 
 if __name__ == "__main__":
     try:
-        input = r"D:\2026-2027\CryCare\Implementation\output\Normalize"
-        output = r"D:\2026-2027\CryCare\Implementation\output\02_Validation"
+        input = r"D:\2026-2027\Crucial Project\CryCare\Implementation\output\01_Normalize"
+        output = r"D:\2026-2027\Crucial Project\CryCare\Implementation\output\02_Validation"
         Valid_file(input, output)
     except Exception as e:
         print(f"error: {e}")

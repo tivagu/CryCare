@@ -1,12 +1,6 @@
 import pathlib
-import sys
-import os
-os.environ["OMP_NUM_THREADS"] = "1" #OMP
-os.environ["OPENBLAS_NUM_THREADS"] = "1"
-os.environ["MKL_NUM_THREADS"] = "1"
-from joblib import Parallel, delayed
-import json
 import numpy as np
+import traceback
 from sklearn.metrics import(
     log_loss,
     accuracy_score,
@@ -16,8 +10,8 @@ from sklearn.metrics import(
     confusion_matrix
 )
 import matplotlib.pyplot as plt
-from CryCare.Preprocessing.Model.BaseLineModel import LogisticModel, BaseLineModel
-def load_data(feature_dir: str|pathlib.Path, feature_type: str = "1d"):
+from Model.BaseLineModel import CNN3Model, BaseLineModel
+def load_data(feature_dir: str|pathlib.Path, feature_type: str = "2d"):
     feat_path = pathlib.Path(feature_dir)
     X_train = np.load(feat_path/f"X_train_{feature_type}.npy")
     Y_train =  np.load(feat_path/f"y_train.npy")
@@ -27,10 +21,11 @@ def load_data(feature_dir: str|pathlib.Path, feature_type: str = "1d"):
     Y_test =  np.load(feat_path/f"y_test.npy")
     return (X_train, Y_train), (X_valid, Y_valid), (X_test, Y_test)
 
-def train_evaluate(model: BaseLineModel, feature_dir: pathlib.Path|str):
+def train_evaluate(model: BaseLineModel, feature_dir: pathlib.Path|str, model_dir: pathlib.Path|str):
     (X_train, Y_train), (X_valid, Y_valid), (X_test, Y_test)=load_data(feature_dir=feature_dir)
     
     model.fit_model(X_train, Y_train, X_valid, Y_valid)
+    model.save(pathlib.Path(model_dir))
     train_proba = model.predict_proba(X_train)
     valid_proba = model.predict_proba(X_valid)
     BCE_train = log_loss(Y_train, train_proba)
@@ -51,19 +46,18 @@ def train_evaluate(model: BaseLineModel, feature_dir: pathlib.Path|str):
 def Evaluate_Model( feature_dir: pathlib.Path, model_dir: pathlib.Path):
     feat_dir = pathlib.Path(feature_dir)
     model = pathlib.Path(model_dir)
-    Log_Model = LogisticModel()
-    metrics = train_evaluate(Log_Model, feat_dir)
-    Log_Model.save(model)
+    CNN3_Model = CNN3Model()
+    metrics = train_evaluate(CNN3_Model, feat_dir, model)
     print(metrics)
     
 
 if __name__ == "__main__":
     try:
-        FEATURE_FOLDER = r"D:\2026-2027\CryCare\Implementation\output\Feature"
-        MODEL_DIR = r"D:\2026-2027\CryCare\Implementation\output\model"
+        FEATURE_FOLDER = r"D:\2026-2027\Crucial Project\CryCare\Implementation\output\04_Feature"
+        MODEL_DIR = r"D:\2026-2027\Crucial Project\CryCare\Implementation\output\model"
         Evaluate_Model(FEATURE_FOLDER, MODEL_DIR)
     except Exception as e:
-        print(f"Error: {e}")
+        traceback.print_exc()
     
     
     
