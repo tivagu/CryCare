@@ -4,14 +4,14 @@ os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 import hashlib
 import soundfile as sf
-from joblib import Parallel, delayed
 import pathlib
-from CryCare.Preprocessing.Subclass.BaseAudioLoader import CotainerLoader, FileLoader
 import pandas as pd
+from joblib import Parallel, delayed
+from src.IO.BaseAudioLoader import CotainerLoader, FileLoader
+from Config import TARGET_SR, targer_hash
 Valid = {".wav", ".mp3", ".mp4", ".flac", ".ogg", ".m4a", ".webm"}
 Compressed = {".wav", ".flac", ".ogg"}
-Target_SR = 16000
-targer_hash = 65536
+
 
 #UID file: This step is to filtered homogenous file = using hash_obj which is convert audio data 
 def hash_file(input_file: pathlib.Path ):
@@ -31,16 +31,15 @@ def load_single_audio(input: pathlib.Path, output_dir: pathlib.Path, md5: str, p
         else:
             cotainer = CotainerLoader()
             y = cotainer.load_normalize(input)
-        sf.write(str(out_file), y, Target_SR, subtype="PCM_16")
-        return {"path": out_file.name,"type": prefix, "status": "ok", "duration": len(y)/ Target_SR, "label": label}
+        sf.write(str(out_file), y, TARGET_SR, subtype="PCM_16")
+        return {"path": out_file.name,"type": prefix, "status": "ok", "duration": len(y)/ TARGET_SR, "label": label}
     except Exception as e:
         return {"path": input.name, "type": prefix, "status": str(e), "duration": 0.0, "label": label}
 
 
-def Normalization(input_folder: str, prefix: str):
-    output_dir = r"D:\2026-2027\CryCare\Implementation\output\Normalize"
+def Normalization(input_folder: str, prefix: str, out_dir: str):
     folder = pathlib.Path(input_folder)
-    out_folder = pathlib.Path(output_dir)
+    out_folder = pathlib.Path(out_dir)
     out_folder.mkdir(parents=True, exist_ok=True)
     valid_files = sorted([p for p in folder.rglob("*") if p.is_file() and p.suffix.lower() in Valid])
     hashes = Parallel(n_jobs=-1, verbose=5)( delayed(hash_file)(p) for p in valid_files)
@@ -57,11 +56,11 @@ def Normalization(input_folder: str, prefix: str):
 
 if __name__ == "__main__":
     try:
-        input_cry = r"D:\2026-2027\CryCare\Implementation\Dataset\Cry"
-        input_non_cry = r"D:\2026-2027\CryCare\Implementation\Dataset\Non-Cry"
-        output = r"D:\2026-2027\CryCare\Implementation\output\out_test"
-        Normalization(input_cry, "Cry")
-        Normalization(input_non_cry, "Non")
+        input_cry = r"D:\2026-2027\Crucial Project\CryCare\Implementation\Dataset\Cry"
+        input_non_cry = r"D:\2026-2027\Crucial Project\CryCare\Implementation\Dataset\Non-Cry"
+        output = r"D:\2026-2027\Crucial Project\CryCare\Implementation\output\01_Normalize"
+        Normalization(input_cry, "Cry", output)
+        Normalization(input_non_cry, "Non", output)
     except Exception as e:
         print(f"error: {e}")
         

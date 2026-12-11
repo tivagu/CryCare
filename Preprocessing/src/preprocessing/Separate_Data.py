@@ -13,12 +13,8 @@ import numpy as np
 import soundfile as sf
 from sklearn.model_selection import GroupShuffleSplit
 import pandas as pd
+from Config import TARGET_SR, MAX_SHIFT_SAMPLE, MIN_AUG_SNR_DB, MAX_AUG_SNR_DB
 
-Target_SR = 16000
-SEED = 42
-MAX_SHIFT_SAMPLE = int(Target_SR*0.25)
-MIN_AUG_SNR_DB = 5.0
-MAX_AUG_SNR_DB =15.0
 
 
 
@@ -74,13 +70,13 @@ def split_by_parent_group(wav_files: list) -> tuple:
     parents_ids = np.array([p.stem.split("_win")[0] for p in file_arr])
     indices = np.arange(len(file_arr))
     
-    gss_1 = GroupShuffleSplit(train_size=0.70,test_size=0.30, random_state=SEED)
+    gss_1 = GroupShuffleSplit(train_size=0.70,test_size=0.30, random_state=42)
     Train_idx, tempt = next(gss_1.split(indices, groups= parents_ids))
     
     tempt_files_arr = file_arr[tempt]
     tempt_parent_arr = parents_ids[tempt]
     tempt_idx = np.arange(len(tempt_files_arr)) 
-    gss_2 = GroupShuffleSplit(train_size=0.50, test_size=0.50, random_state=SEED)
+    gss_2 = GroupShuffleSplit(train_size=0.50, test_size=0.50, random_state=42)
     Valid_idx, Test_idx = next(gss_2.split(tempt_idx, groups=tempt_parent_arr))
     
     Train = file_arr[Train_idx].tolist()
@@ -136,7 +132,7 @@ def process_split_file(file_path: pathlib.Path, split_name: str, output_base_dir
             mixed_noise = mix_noise_at_snr(shifted_y, noise, random_snr)
             # - Lưu file mới với tên: f"{file_path.stem}_aug.wav" bằng sf.write(..., subtype="PCM_16")
             output_file = split_dir/f"{file_path.stem}_aug.wav"
-            sf.write(str(output_file), mixed_noise,Target_SR, subtype="PCM_16")
+            sf.write(str(output_file), mixed_noise,TARGET_SR, subtype="PCM_16")
             records.append({"file_name": output_file.name, "label": label, "split": split_name})
         return records
     except Exception as e:
@@ -163,8 +159,8 @@ def Separate_Dataset(input: pathlib.Path, output: pathlib.Path|None = None):
 
 
 if __name__ == "__main__":
-    input = r"D:\2026-2027\CryCare\Implementation\output\02_Validation"
-    output = r"D:\2026-2027\CryCare\Implementation\output\Separate"
+    input = r"D:\2026-2027\Crucial Project\CryCare\Implementation\output\02_Validation"
+    output = r"D:\2026-2027\Crucial Project\CryCare\Implementation\output\03_Separate"
     Separate_Dataset(input, output)
     
     
