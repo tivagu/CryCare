@@ -1,0 +1,35 @@
+paths:
+  data_raw_dir: "D:/CryCare_Data/data/raw"
+  data_external_dir: "D:/CryCare_Data/external"   # configurable; >=20GB free recommended
+  work_dir: "D:/CryCare_Data/work"                # normalized/windowed WAV & memmap cache (keeps E: safe)
+  output_dir: "E:/AI_Model/CryCare/ai_output"     # reports, plots, checkpoints (gitignored)
+  model_dir: "E:/AI_Model/CryCare/model"
+  firmware_model_header: "E:/AI_Model/CryCare/firmware/s3_listener/main/include/cnn3_model_data.h"
+  ffmpeg_bin: "D:/MSYS2/ucrt64/bin/ffmpeg.exe"
+
+audio:
+  target_sr: 16000
+  window_samples: 32000
+  hop_samples: 16000
+  n_fft: 512
+  hop_length: 160
+  n_mels: 40
+  fmin_hz: 50.0
+  fmax_hz: 7600.0
+  hann_symmetric: true   # Matches esp-dsp dsps_wind_hann_f32 (0.5*(1 - cos(2*pi*i/(N-1))))
+
+prep:
+  min_dbfs_cry: -50.0
+  min_dbfs_noncry: -60.0
+  max_clip_ratio: 0.15
+  split_ratios: [0.70, 0.15, 0.15]
+  random_seed: 42
+  exclude_positive_cryceleb: true                 # Avoid CryCeleb leakage vs 05_audio (5s vs 0.5-1.4s clips)
+  restrict_unmapped_positive_to_train: true       # Put EnesBabyCries/xunfei (no baby_id) in Train only
+  max_windows_per_parent: 20                      # Prevent dominant infants/recordings from skewing splits
+  max_windows_per_source:
+    speech_commands: 12000                        # Balanced stratified cap out of 105,829 1s Speech Commands files
+    musan_music: 6000
+    musan_speech: 6000
+    esc50: 4000
+  target_train_windows_cap: 40000                 # Keeps D: cache compact and CPU TF 2.15 training < 15 min

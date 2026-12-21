@@ -1,0 +1,40 @@
+# Datasets & audio
+data/
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.flac
+*.3gp
+*.zip
+*.tar.gz
+data/**/*.csv
+ai_output/**/*.csv
+**/*_manifest.csv
+validation_metadata.csv
+
+# ML features, checkpoints & binaries
+ai_output/
+output/
+*.npy
+*.npz
+*.keras
+*.h5
+*.tflite
+*.joblib
+*.pkl
+
+# Python environments & caches
+.venv*/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Firmware build artifacts & local IDE settings
+firmware/**/build/
+firmware/**/build_host/
+firmware/**/managed_components/
+firmware/**/sdkconfig
+firmware/**/sdkconfig.old
+.vscode/

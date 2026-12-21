@@ -4,6 +4,8 @@
 #include <esp_log.h>
 #include <math.h>
 #include "cnn3_model_data.h"
+// Per-frame active speech/cry threshold for 0.5m - 2.5m INMP441 sensitivity
+#define ACOUSTIC_ACTIVE_FRAME_DBFS (-46.0f)
 static float hann_win[512];
 static float mel_fb[40][257];
 static int mel_k_start[40];
@@ -58,6 +60,14 @@ esp_err_t acoustic_dsp_init(){
 }
 
 void acoustic_dsp_compute_features(const int16_t *pcm, size_t n_samples, acoustic_features_t *out){
+    if (!pcm || !out || n_samples < 512) {
+        if (out) {
+            out->dbfs = -90;
+            out->duty_cycle = 0;
+            out->f0_hz = 0;
+        }
+        return;
+    }
     int total_frame = n_samples / 512;
     double total_sum_sq = 0.0;
     double max_frame_sq = 0.0;
@@ -83,7 +93,7 @@ void acoustic_dsp_compute_features(const int16_t *pcm, size_t n_samples, acousti
         }
         float rms = sqrtf((float)(sum_sq / 512.0));
         float frame_dbfs = 20.0f * log10f(fmaxf(rms, 1.0f) / 32768.0f);
-        if (frame_dbfs > -35.0f) active_frame++;
+        if (frame_dbfs > ACOUSTIC_ACTIVE_FRAME_DBFS) active_frame++;
         total_sum_sq += sum_sq;
     }
     float total_rms = sqrtf((float)(total_sum_sq / (double)(total_frame * 512)));
@@ -120,6 +130,9 @@ void acoustic_dsp_compute_features(const int16_t *pcm, size_t n_samples, acousti
 }
 
 void acoustic_dsp_compute_log_mel(const int16_t *pcm, size_t samples, int8_t *mel_out){
+    if (!pcm || !mel_out || samples == 0) {
+        return;
+    }
     double sum = 0.0;
     for (size_t i = 0; i < samples; i++){
         sum += (double)pcm[i];
@@ -142,8 +155,8 @@ void acoustic_dsp_compute_log_mel(const int16_t *pcm, size_t samples, int8_t *me
             fft_buf[2 * i] = sample;
             fft_buf[2 * i + 1] = 0.0f;
         }
-        dsps_fft2r_fc32_ansi(fft_buf, 512);
-        dsps_bit_rev_fc32_ansi(fft_buf, 512);
+        dsps_fft2r_fc32(fft_buf, 512);
+        dsps_bit_rev_fc32(fft_buf, 512);
         for (int k = 0; k < 257; k++){
             float re = fft_buf[2 * k];
             float im = fft_buf[2*k+1];

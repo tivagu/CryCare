@@ -1,0 +1,1606 @@
+{
+  "model_name": "CryCare-DSCNN-v2",
+  "tflite_path": "E:\\AI_Model\\CryCare\\model\\crycare_dscnn_int8.tflite",
+  "model_header_paths": [
+    "E:\\AI_Model\\CryCare\\model\\cnn3_model_data.h",
+    "E:\\AI_Model\\CryCare\\firmware\\s3_listener\\main\\include\\cnn3_model_data.h"
+  ],
+  "tflite_size_bytes": 41312,
+  "tflite_size_kb": 40.34,
+  "required_tflm_ops": [
+    "CONV_2D",
+    "DEPTHWISE_CONV_2D",
+    "FULLY_CONNECTED",
+    "LOGISTIC",
+    "MEAN"
+  ],
+  "quantization": {
+    "input_shape": [
+      1,
+      40,
+      201,
+      1
+    ],
+    "input_dtype": "int8",
+    "input_scale": 0.01708078570663929,
+    "input_zero_point": -33,
+    "output_shape": [
+      1,
+      1
+    ],
+    "output_dtype": "int8",
+    "output_scale": 0.00390625,
+    "output_zero_point": -128
+  },
+  "dsp_config": {
+    "target_sr": 16000,
+    "window_samples": 32000,
+    "hop_samples": 16000,
+    "n_fft": 512,
+    "hop_length": 160,
+    "n_mels": 40,
+    "n_frames": 201,
+    "fmin_hz": 50.0,
+    "fmax_hz": 7600.0,
+    "hann_symmetric": true,
+    "mel_scale": "htk",
+    "mel_norm": "slaney_area",
+    "log_formula": "10*log10(max(mel_power, 1e-6))",
+    "mel_mean": -28.44693279802674,
+    "mel_std": 19.547166452659912,
+    "train_windows_count": 40000
+  },
+  "calibrated_threshold": 0.65,
+  "threshold_calibration_policy": "feasible_recall_and_hn_fpr",
+  "threshold_calibration_valid_metrics": {
+    "threshold": 0.65,
+    "valid_recall": 0.964058,
+    "valid_precision": 0.990385,
+    "valid_f1": 0.977044,
+    "valid_fpr": 0.004126,
+    "valid_hn_fpr": 0.01165,
+    "valid_accuracy": 0.98614
+  },
+  "qat_triggered": false,
+  "qat_reason": "not_needed",
+  "float32_vs_int8_delta": {
+    "valid_recall_drop": -0.000375,
+    "valid_hn_fpr_increase": 0.001457,
+    "test_recall_drop": -0.00075,
+    "test_hn_fpr_increase": 0.0
+  },
+  "per_slice_acceptance": {
+    "passed": true,
+    "all_passed": true,
+    "overall_test_recall": {
+      "measured": 0.955722,
+      "target": ">= 0.90",
+      "passed": true
+    },
+    "hard_neg_test_fpr": {
+      "measured": 0.013722,
+      "target": "<= 0.02",
+      "passed": true
+    },
+    "golden_stress_3win_alerts": {
+      "firmware_3win_alerts": 0,
+      "model_only_3win_alerts": 0,
+      "target": "== 0",
+      "passed": true
+    },
+    "01_audio_cry_sample_recall": {
+      "measured": 0.7,
+      "baseline": 0.62,
+      "delta": 0.08,
+      "n": 20,
+      "target": "> 0.62",
+      "passed": true
+    },
+    "crow_fpr": {
+      "measured": 0.333333,
+      "baseline": 0.4,
+      "delta": -0.066667,
+      "n": 6,
+      "fp_count": 2,
+      "target": "< 0.40",
+      "passed": true
+    },
+    "door_wood_creaks_fpr": {
+      "measured": 0.2,
+      "baseline": 0.6,
+      "delta": -0.4,
+      "n": 10,
+      "fp_count": 2,
+      "target": "< 0.60",
+      "passed": true
+    },
+    "crycare_datasets_cry_recall": {
+      "measured": 0.899083,
+      "n": 109
+    },
+    "crycare_datasets_hard_neg_fpr": {
+      "measured": 0.023952,
+      "n": 501
+    },
+    "crycare_datasets_room_noise_fpr": {
+      "measured": 0.003185,
+      "n": 628
+    }
+  },
+  "baselines": {
+    "naive_majority": {
+      "valid": {
+        "n": 8730,
+        "positives": 2671,
+        "negatives": 6059,
+        "threshold": 0.5,
+        "accuracy": 0.305956,
+        "precision": 0.305956,
+        "recall": 1.0,
+        "f1": 0.468555,
+        "fpr": 1.0,
+        "specificity": 0.0,
+        "pr_auc": 0.305956,
+        "roc_auc": 0.5,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 6059,
+          "fn": 0,
+          "tp": 2671
+        }
+      },
+      "test": {
+        "n": 8398,
+        "positives": 2665,
+        "negatives": 5733,
+        "threshold": 0.5,
+        "accuracy": 0.317337,
+        "precision": 0.317337,
+        "recall": 1.0,
+        "f1": 0.481786,
+        "fpr": 1.0,
+        "specificity": 0.0,
+        "pr_auc": 0.317337,
+        "roc_auc": 0.5,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 5733,
+          "fn": 0,
+          "tp": 2665
+        }
+      }
+    },
+    "lightweight_temporal_pooled_logreg": {
+      "calibrated_threshold": 0.51,
+      "valid": {
+        "n": 8730,
+        "positives": 2671,
+        "negatives": 6059,
+        "threshold": 0.51,
+        "accuracy": 0.939977,
+        "precision": 0.903117,
+        "recall": 0.900412,
+        "f1": 0.901762,
+        "fpr": 0.042581,
+        "specificity": 0.957419,
+        "pr_auc": 0.950895,
+        "roc_auc": 0.973947,
+        "confusion_matrix": {
+          "tn": 5801,
+          "fp": 258,
+          "fn": 266,
+          "tp": 2405
+        }
+      },
+      "test": {
+        "n": 8398,
+        "positives": 2665,
+        "negatives": 5733,
+        "threshold": 0.51,
+        "accuracy": 0.934627,
+        "precision": 0.902894,
+        "recall": 0.889681,
+        "f1": 0.896239,
+        "fpr": 0.044479,
+        "specificity": 0.955521,
+        "pr_auc": 0.933235,
+        "roc_auc": 0.967834,
+        "confusion_matrix": {
+          "tn": 5478,
+          "fp": 255,
+          "fn": 294,
+          "tp": 2371
+        }
+      },
+      "hard_neg_test": {
+        "n": 1749,
+        "fp": 231,
+        "fpr": 0.132075
+      },
+      "golden_stress_3win": {
+        "threshold": 0.51,
+        "required_consec_hits": 3,
+        "total_files": 11,
+        "total_windows": 1712,
+        "single_window_hits": 3,
+        "single_window_fpr": 0.001752,
+        "model_only_consec3_raw_hits": 0,
+        "model_only_3win_alerts": 0,
+        "files_with_model_only_alert": 0,
+        "firmware_gate_pass_windows": 3,
+        "firmware_3win_alerts": 0,
+        "files_with_firmware_alert": 0
+      }
+    }
+  },
+  "float32_metrics": {
+    "valid": {
+      "n": 8730,
+      "positives": 2671,
+      "negatives": 6059,
+      "threshold": 0.65,
+      "accuracy": 0.98614,
+      "precision": 0.990385,
+      "recall": 0.964058,
+      "f1": 0.977044,
+      "fpr": 0.004126,
+      "specificity": 0.995874,
+      "pr_auc": 0.996749,
+      "roc_auc": 0.998524,
+      "confusion_matrix": {
+        "tn": 6034,
+        "fp": 25,
+        "fn": 96,
+        "tp": 2575
+      },
+      "hard_neg_fpr": 0.01165,
+      "hard_neg_n": 2060
+    },
+    "test": {
+      "n": 8398,
+      "positives": 2665,
+      "negatives": 5733,
+      "threshold": 0.65,
+      "accuracy": 0.982615,
+      "precision": 0.989887,
+      "recall": 0.954972,
+      "f1": 0.972116,
+      "fpr": 0.004535,
+      "specificity": 0.995465,
+      "pr_auc": 0.998211,
+      "roc_auc": 0.999128,
+      "confusion_matrix": {
+        "tn": 5707,
+        "fp": 26,
+        "fn": 120,
+        "tp": 2545
+      }
+    },
+    "hard_neg_test": {
+      "n": 1749,
+      "threshold": 0.65,
+      "fp": 24,
+      "tn": 1725,
+      "fpr": 0.013722,
+      "specificity": 0.986278,
+      "max_conf": 0.845582,
+      "mean_conf": 0.124396
+    },
+    "test_slices": {
+      "by_source": {
+        "01_audio_cry_sample": {
+          "n": 20,
+          "label_values": [
+            1
+          ],
+          "accuracy": 0.7,
+          "recall": 0.7,
+          "mean_conf": 0.744477
+        },
+        "02_donateacry_corpus": {
+          "n": 322,
+          "label_values": [
+            1
+          ],
+          "accuracy": 0.934783,
+          "recall": 0.934783,
+          "mean_conf": 0.921947
+        },
+        "03_Baby Cry Dataset": {
+          "n": 115,
+          "label_values": [
+            1
+          ],
+          "accuracy": 0.895652,
+          "recall": 0.895652,
+          "mean_conf": 0.870926
+        },
+        "04_Infants Cry Sound": {
+          "n": 40,
+          "label_values": [
+            1
+          ],
+          "accuracy": 0.975,
+          "recall": 0.975,
+          "mean_conf": 0.932368
+        },
+        "05_audio": {
+          "n": 2059,
+          "label_values": [
+            1
+          ],
+          "accuracy": 0.966489,
+          "recall": 0.966489,
+          "mean_conf": 0.907706
+        },
+        "Butembo-baby-cry-dataset": {
+          "n": 2184,
+          "label_values": [
+            0
+          ],
+          "accuracy": 0.999542,
+          "fpr": 0.000458,
+          "mean_conf": 0.050674
+        },
+        "crycare_datasets_cry": {
+          "n": 109,
+          "label_values": [
+            1
+          ],
+          "accuracy": 0.899083,
+          "recall": 0.899083,
+          "mean_conf": 0.882467
+        },
+        "crycare_datasets_hard_neg": {
+          "n": 501,
+          "label_values": [
+            0
+          ],
+          "accuracy": 0.976048,
+          "fpr": 0.023952,
+          "mean_conf": 0.109548
+        },
+        "crycare_datasets_room_noise": {
+          "n": 628,
+          "label_values": [
+            0
+          ],
+          "accuracy": 0.996815,
+          "fpr": 0.003185,
+          "mean_conf": 0.127966
+        },
+        "esc50": {
+          "n": 600,
+          "label_values": [
+            0
+          ],
+          "accuracy": 0.983333,
+          "fpr": 0.016667,
+          "mean_conf": 0.136371
+        },
+        "hard_negatives": {
+          "n": 20,
+          "label_values": [
+            0
+          ],
+          "accuracy": 1.0,
+          "fpr": 0.0,
+          "mean_conf": 0.025021
+        },
+        "speech_commands": {
+          "n": 1800,
+          "label_values": [
+            0
+          ],
+          "accuracy": 0.999444,
+          "fpr": 0.000556,
+          "mean_conf": 0.071706
+        }
+      },
+      "by_category_noncry": {
+        "autres": {
+          "n": 2184,
+          "source": "Butembo-baby-cry-dataset",
+          "fpr": 0.000458,
+          "fp_count": 1,
+          "max_conf": 0.758064
+        },
+        "car_horn": {
+          "n": 10,
+          "source": "esc50",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.23273
+        },
+        "cat": {
+          "n": 9,
+          "source": "esc50",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.417435
+        },
+        "chirping_birds": {
+          "n": 19,
+          "source": "esc50",
+          "fpr": 0.052632,
+          "fp_count": 1,
+          "max_conf": 0.707416
+        },
+        "crow": {
+          "n": 6,
+          "source": "esc50",
+          "fpr": 0.333333,
+          "fp_count": 2,
+          "max_conf": 0.746013
+        },
+        "demand": {
+          "n": 20,
+          "source": "crycare_datasets_room_noise",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.178287
+        },
+        "door_wood_creaks": {
+          "n": 10,
+          "source": "esc50",
+          "fpr": 0.2,
+          "fp_count": 2,
+          "max_conf": 0.778363
+        },
+        "female_speech": {
+          "n": 20,
+          "source": "hard_negatives",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.087498
+        },
+        "frog": {
+          "n": 20,
+          "source": "esc50",
+          "fpr": 0.05,
+          "fp_count": 1,
+          "max_conf": 0.845582
+        },
+        "fsd50k_child_laugh": {
+          "n": 50,
+          "source": "crycare_datasets_hard_neg",
+          "fpr": 0.14,
+          "fp_count": 7,
+          "max_conf": 0.806443
+        },
+        "fsd50k_fan": {
+          "n": 149,
+          "source": "crycare_datasets_room_noise",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.19251
+        },
+        "fsd50k_female_singing": {
+          "n": 57,
+          "source": "crycare_datasets_hard_neg",
+          "fpr": 0.017544,
+          "fp_count": 1,
+          "max_conf": 0.663883
+        },
+        "hen": {
+          "n": 8,
+          "source": "esc50",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.536247
+        },
+        "mir1k": {
+          "n": 119,
+          "source": "crycare_datasets_hard_neg",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.174291
+        },
+        "mssnsd": {
+          "n": 411,
+          "source": "crycare_datasets_room_noise",
+          "fpr": 0.004866,
+          "fp_count": 2,
+          "max_conf": 0.728077
+        },
+        "musdb18_mixture": {
+          "n": 72,
+          "source": "crycare_datasets_hard_neg",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.130426
+        },
+        "musdb18_vocals": {
+          "n": 45,
+          "source": "crycare_datasets_hard_neg",
+          "fpr": 0.066667,
+          "fp_count": 3,
+          "max_conf": 0.802594
+        },
+        "ravdess_song": {
+          "n": 44,
+          "source": "crycare_datasets_hard_neg",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.334714
+        },
+        "ravdess_speech": {
+          "n": 52,
+          "source": "crycare_datasets_hard_neg",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.49922
+        },
+        "rooster": {
+          "n": 10,
+          "source": "esc50",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.399836
+        },
+        "sheep": {
+          "n": 9,
+          "source": "esc50",
+          "fpr": 0.222222,
+          "fp_count": 2,
+          "max_conf": 0.696713
+        },
+        "siren": {
+          "n": 8,
+          "source": "esc50",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.566596
+        },
+        "us8k_air_conditioner": {
+          "n": 48,
+          "source": "crycare_datasets_room_noise",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.626936
+        },
+        "us8k_children_playing": {
+          "n": 21,
+          "source": "crycare_datasets_hard_neg",
+          "fpr": 0.047619,
+          "fp_count": 1,
+          "max_conf": 0.660345
+        },
+        "us8k_street_music": {
+          "n": 21,
+          "source": "crycare_datasets_hard_neg",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.533553
+        },
+        "vocalset": {
+          "n": 20,
+          "source": "crycare_datasets_hard_neg",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.232445
+        },
+        "water_drops": {
+          "n": 8,
+          "source": "esc50",
+          "fpr": 0.25,
+          "fp_count": 2,
+          "max_conf": 0.731946
+        }
+      }
+    },
+    "golden_stress_3win": {
+      "threshold": 0.65,
+      "required_consec_hits": 3,
+      "total_files": 11,
+      "total_windows": 1712,
+      "single_window_hits": 0,
+      "single_window_fpr": 0.0,
+      "model_only_consec3_raw_hits": 0,
+      "model_only_3win_alerts": 0,
+      "files_with_model_only_alert": 0,
+      "firmware_gate_pass_windows": 0,
+      "firmware_3win_alerts": 0,
+      "files_with_firmware_alert": 0,
+      "per_file": [
+        {
+          "parent_id": "golden::tiktok_1",
+          "windows": 238,
+          "single_window_hits": 0,
+          "max_conf": 0.413847,
+          "mean_conf": 0.068999,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_10",
+          "windows": 97,
+          "single_window_hits": 0,
+          "max_conf": 0.108901,
+          "mean_conf": 0.022874,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_11",
+          "windows": 34,
+          "single_window_hits": 0,
+          "max_conf": 0.059565,
+          "mean_conf": 0.022631,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_2",
+          "windows": 364,
+          "single_window_hits": 0,
+          "max_conf": 0.198478,
+          "mean_conf": 0.021574,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_3",
+          "windows": 59,
+          "single_window_hits": 0,
+          "max_conf": 0.120256,
+          "mean_conf": 0.025794,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_4",
+          "windows": 87,
+          "single_window_hits": 0,
+          "max_conf": 0.098008,
+          "mean_conf": 0.030781,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_5",
+          "windows": 448,
+          "single_window_hits": 0,
+          "max_conf": 0.124947,
+          "mean_conf": 0.034195,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_6",
+          "windows": 38,
+          "single_window_hits": 0,
+          "max_conf": 0.036033,
+          "mean_conf": 0.015962,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_7",
+          "windows": 29,
+          "single_window_hits": 0,
+          "max_conf": 0.140878,
+          "mean_conf": 0.04838,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_8",
+          "windows": 56,
+          "single_window_hits": 0,
+          "max_conf": 0.075569,
+          "mean_conf": 0.018222,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_9",
+          "windows": 262,
+          "single_window_hits": 0,
+          "max_conf": 0.144674,
+          "mean_conf": 0.027526,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        }
+      ]
+    },
+    "golden_stress_2win": {
+      "threshold": 0.65,
+      "required_consec_hits": 2,
+      "total_files": 11,
+      "total_windows": 1712,
+      "single_window_hits": 0,
+      "single_window_fpr": 0.0,
+      "model_only_consec3_raw_hits": 0,
+      "model_only_3win_alerts": 0,
+      "files_with_model_only_alert": 0,
+      "firmware_gate_pass_windows": 0,
+      "firmware_3win_alerts": 0,
+      "files_with_firmware_alert": 0,
+      "per_file": [
+        {
+          "parent_id": "golden::tiktok_1",
+          "windows": 238,
+          "single_window_hits": 0,
+          "max_conf": 0.413847,
+          "mean_conf": 0.068999,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_10",
+          "windows": 97,
+          "single_window_hits": 0,
+          "max_conf": 0.108901,
+          "mean_conf": 0.022874,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_11",
+          "windows": 34,
+          "single_window_hits": 0,
+          "max_conf": 0.059565,
+          "mean_conf": 0.022631,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_2",
+          "windows": 364,
+          "single_window_hits": 0,
+          "max_conf": 0.198478,
+          "mean_conf": 0.021574,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_3",
+          "windows": 59,
+          "single_window_hits": 0,
+          "max_conf": 0.120256,
+          "mean_conf": 0.025794,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_4",
+          "windows": 87,
+          "single_window_hits": 0,
+          "max_conf": 0.098008,
+          "mean_conf": 0.030781,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_5",
+          "windows": 448,
+          "single_window_hits": 0,
+          "max_conf": 0.124947,
+          "mean_conf": 0.034195,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_6",
+          "windows": 38,
+          "single_window_hits": 0,
+          "max_conf": 0.036033,
+          "mean_conf": 0.015962,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_7",
+          "windows": 29,
+          "single_window_hits": 0,
+          "max_conf": 0.140878,
+          "mean_conf": 0.04838,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_8",
+          "windows": 56,
+          "single_window_hits": 0,
+          "max_conf": 0.075569,
+          "mean_conf": 0.018222,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_9",
+          "windows": 262,
+          "single_window_hits": 0,
+          "max_conf": 0.144674,
+          "mean_conf": 0.027526,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        }
+      ]
+    }
+  },
+  "int8_metrics": {
+    "valid": {
+      "n": 8730,
+      "positives": 2671,
+      "negatives": 6059,
+      "threshold": 0.65,
+      "accuracy": 0.985911,
+      "precision": 0.989247,
+      "recall": 0.964433,
+      "f1": 0.976682,
+      "fpr": 0.004621,
+      "specificity": 0.995379,
+      "pr_auc": 0.996573,
+      "roc_auc": 0.998506,
+      "confusion_matrix": {
+        "tn": 6031,
+        "fp": 28,
+        "fn": 95,
+        "tp": 2576
+      },
+      "hard_neg_fpr": 0.013107,
+      "hard_neg_n": 2060,
+      "bootstrap_95ci": {
+        "accuracy": [
+          0.983505,
+          0.988434
+        ],
+        "precision": [
+          0.985334,
+          0.99307
+        ],
+        "recall": [
+          0.957462,
+          0.971127
+        ],
+        "f1": [
+          0.972529,
+          0.980818
+        ],
+        "fpr": [
+          0.00299,
+          0.006327
+        ],
+        "pr_auc": [
+          0.994963,
+          0.997779
+        ],
+        "roc_auc": [
+          0.997841,
+          0.999035
+        ]
+      }
+    },
+    "test": {
+      "n": 8398,
+      "positives": 2665,
+      "negatives": 5733,
+      "threshold": 0.65,
+      "accuracy": 0.982853,
+      "precision": 0.989895,
+      "recall": 0.955722,
+      "f1": 0.972509,
+      "fpr": 0.004535,
+      "specificity": 0.995465,
+      "pr_auc": 0.998129,
+      "roc_auc": 0.999128,
+      "confusion_matrix": {
+        "tn": 5707,
+        "fp": 26,
+        "fn": 118,
+        "tp": 2547
+      },
+      "bootstrap_95ci": {
+        "accuracy": [
+          0.979992,
+          0.985473
+        ],
+        "precision": [
+          0.986112,
+          0.993145
+        ],
+        "recall": [
+          0.947683,
+          0.963406
+        ],
+        "f1": [
+          0.967909,
+          0.976879
+        ],
+        "fpr": [
+          0.003104,
+          0.006292
+        ],
+        "pr_auc": [
+          0.997579,
+          0.998635
+        ],
+        "roc_auc": [
+          0.998862,
+          0.999366
+        ]
+      }
+    },
+    "hard_neg_test": {
+      "n": 1749,
+      "threshold": 0.65,
+      "fp": 24,
+      "tn": 1725,
+      "fpr": 0.013722,
+      "specificity": 0.986278,
+      "max_conf": 0.839844,
+      "mean_conf": 0.124066,
+      "fpr_bootstrap_95ci": [
+        0.008005,
+        0.01944
+      ]
+    },
+    "test_slices": {
+      "by_source": {
+        "01_audio_cry_sample": {
+          "n": 20,
+          "label_values": [
+            1
+          ],
+          "accuracy": 0.7,
+          "recall": 0.7,
+          "mean_conf": 0.745313
+        },
+        "02_donateacry_corpus": {
+          "n": 322,
+          "label_values": [
+            1
+          ],
+          "accuracy": 0.934783,
+          "recall": 0.934783,
+          "mean_conf": 0.920613
+        },
+        "03_Baby Cry Dataset": {
+          "n": 115,
+          "label_values": [
+            1
+          ],
+          "accuracy": 0.904348,
+          "recall": 0.904348,
+          "mean_conf": 0.870754
+        },
+        "04_Infants Cry Sound": {
+          "n": 40,
+          "label_values": [
+            1
+          ],
+          "accuracy": 1.0,
+          "recall": 1.0,
+          "mean_conf": 0.932715
+        },
+        "05_audio": {
+          "n": 2059,
+          "label_values": [
+            1
+          ],
+          "accuracy": 0.966489,
+          "recall": 0.966489,
+          "mean_conf": 0.908012
+        },
+        "Butembo-baby-cry-dataset": {
+          "n": 2184,
+          "label_values": [
+            0
+          ],
+          "accuracy": 0.999542,
+          "fpr": 0.000458,
+          "mean_conf": 0.050558
+        },
+        "crycare_datasets_cry": {
+          "n": 109,
+          "label_values": [
+            1
+          ],
+          "accuracy": 0.899083,
+          "recall": 0.899083,
+          "mean_conf": 0.883816
+        },
+        "crycare_datasets_hard_neg": {
+          "n": 501,
+          "label_values": [
+            0
+          ],
+          "accuracy": 0.976048,
+          "fpr": 0.023952,
+          "mean_conf": 0.109734
+        },
+        "crycare_datasets_room_noise": {
+          "n": 628,
+          "label_values": [
+            0
+          ],
+          "accuracy": 0.996815,
+          "fpr": 0.003185,
+          "mean_conf": 0.127556
+        },
+        "esc50": {
+          "n": 600,
+          "label_values": [
+            0
+          ],
+          "accuracy": 0.983333,
+          "fpr": 0.016667,
+          "mean_conf": 0.135684
+        },
+        "hard_negatives": {
+          "n": 20,
+          "label_values": [
+            0
+          ],
+          "accuracy": 1.0,
+          "fpr": 0.0,
+          "mean_conf": 0.025
+        },
+        "speech_commands": {
+          "n": 1800,
+          "label_values": [
+            0
+          ],
+          "accuracy": 0.999444,
+          "fpr": 0.000556,
+          "mean_conf": 0.071491
+        }
+      },
+      "by_category_noncry": {
+        "autres": {
+          "n": 2184,
+          "source": "Butembo-baby-cry-dataset",
+          "fpr": 0.000458,
+          "fp_count": 1,
+          "max_conf": 0.753906
+        },
+        "car_horn": {
+          "n": 10,
+          "source": "esc50",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.222656
+        },
+        "cat": {
+          "n": 9,
+          "source": "esc50",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.414062
+        },
+        "chirping_birds": {
+          "n": 19,
+          "source": "esc50",
+          "fpr": 0.052632,
+          "fp_count": 1,
+          "max_conf": 0.707031
+        },
+        "crow": {
+          "n": 6,
+          "source": "esc50",
+          "fpr": 0.333333,
+          "fp_count": 2,
+          "max_conf": 0.742188
+        },
+        "demand": {
+          "n": 20,
+          "source": "crycare_datasets_room_noise",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.175781
+        },
+        "door_wood_creaks": {
+          "n": 10,
+          "source": "esc50",
+          "fpr": 0.2,
+          "fp_count": 2,
+          "max_conf": 0.785156
+        },
+        "female_speech": {
+          "n": 20,
+          "source": "hard_negatives",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.085938
+        },
+        "frog": {
+          "n": 20,
+          "source": "esc50",
+          "fpr": 0.05,
+          "fp_count": 1,
+          "max_conf": 0.839844
+        },
+        "fsd50k_child_laugh": {
+          "n": 50,
+          "source": "crycare_datasets_hard_neg",
+          "fpr": 0.14,
+          "fp_count": 7,
+          "max_conf": 0.804688
+        },
+        "fsd50k_fan": {
+          "n": 149,
+          "source": "crycare_datasets_room_noise",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.195312
+        },
+        "fsd50k_female_singing": {
+          "n": 57,
+          "source": "crycare_datasets_hard_neg",
+          "fpr": 0.017544,
+          "fp_count": 1,
+          "max_conf": 0.65625
+        },
+        "hen": {
+          "n": 8,
+          "source": "esc50",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.542969
+        },
+        "mir1k": {
+          "n": 119,
+          "source": "crycare_datasets_hard_neg",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.167969
+        },
+        "mssnsd": {
+          "n": 411,
+          "source": "crycare_datasets_room_noise",
+          "fpr": 0.004866,
+          "fp_count": 2,
+          "max_conf": 0.71875
+        },
+        "musdb18_mixture": {
+          "n": 72,
+          "source": "crycare_datasets_hard_neg",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.128906
+        },
+        "musdb18_vocals": {
+          "n": 45,
+          "source": "crycare_datasets_hard_neg",
+          "fpr": 0.066667,
+          "fp_count": 3,
+          "max_conf": 0.796875
+        },
+        "ravdess_song": {
+          "n": 44,
+          "source": "crycare_datasets_hard_neg",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.328125
+        },
+        "ravdess_speech": {
+          "n": 52,
+          "source": "crycare_datasets_hard_neg",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.515625
+        },
+        "rooster": {
+          "n": 10,
+          "source": "esc50",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.371094
+        },
+        "sheep": {
+          "n": 9,
+          "source": "esc50",
+          "fpr": 0.222222,
+          "fp_count": 2,
+          "max_conf": 0.695312
+        },
+        "siren": {
+          "n": 8,
+          "source": "esc50",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.585938
+        },
+        "us8k_air_conditioner": {
+          "n": 48,
+          "source": "crycare_datasets_room_noise",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.628906
+        },
+        "us8k_children_playing": {
+          "n": 21,
+          "source": "crycare_datasets_hard_neg",
+          "fpr": 0.047619,
+          "fp_count": 1,
+          "max_conf": 0.65625
+        },
+        "us8k_street_music": {
+          "n": 21,
+          "source": "crycare_datasets_hard_neg",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.53125
+        },
+        "vocalset": {
+          "n": 20,
+          "source": "crycare_datasets_hard_neg",
+          "fpr": 0.0,
+          "fp_count": 0,
+          "max_conf": 0.222656
+        },
+        "water_drops": {
+          "n": 8,
+          "source": "esc50",
+          "fpr": 0.25,
+          "fp_count": 2,
+          "max_conf": 0.707031
+        }
+      }
+    },
+    "golden_stress_3win": {
+      "threshold": 0.65,
+      "required_consec_hits": 3,
+      "total_files": 11,
+      "total_windows": 1712,
+      "single_window_hits": 0,
+      "single_window_fpr": 0.0,
+      "model_only_consec3_raw_hits": 0,
+      "model_only_3win_alerts": 0,
+      "files_with_model_only_alert": 0,
+      "firmware_gate_pass_windows": 0,
+      "firmware_3win_alerts": 0,
+      "files_with_firmware_alert": 0,
+      "per_file": [
+        {
+          "parent_id": "golden::tiktok_1",
+          "windows": 238,
+          "single_window_hits": 0,
+          "max_conf": 0.414062,
+          "mean_conf": 0.069459,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_10",
+          "windows": 97,
+          "single_window_hits": 0,
+          "max_conf": 0.105469,
+          "mean_conf": 0.022431,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_11",
+          "windows": 34,
+          "single_window_hits": 0,
+          "max_conf": 0.058594,
+          "mean_conf": 0.022518,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_2",
+          "windows": 364,
+          "single_window_hits": 0,
+          "max_conf": 0.195312,
+          "mean_conf": 0.021227,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_3",
+          "windows": 59,
+          "single_window_hits": 0,
+          "max_conf": 0.117188,
+          "mean_conf": 0.02549,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_4",
+          "windows": 87,
+          "single_window_hits": 0,
+          "max_conf": 0.101562,
+          "mean_conf": 0.030711,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_5",
+          "windows": 448,
+          "single_window_hits": 0,
+          "max_conf": 0.125,
+          "mean_conf": 0.033909,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_6",
+          "windows": 38,
+          "single_window_hits": 0,
+          "max_conf": 0.035156,
+          "mean_conf": 0.015831,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_7",
+          "windows": 29,
+          "single_window_hits": 0,
+          "max_conf": 0.144531,
+          "mean_conf": 0.0493,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_8",
+          "windows": 56,
+          "single_window_hits": 0,
+          "max_conf": 0.074219,
+          "mean_conf": 0.017997,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_9",
+          "windows": 262,
+          "single_window_hits": 0,
+          "max_conf": 0.152344,
+          "mean_conf": 0.027299,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        }
+      ]
+    },
+    "golden_stress_2win": {
+      "threshold": 0.65,
+      "required_consec_hits": 2,
+      "total_files": 11,
+      "total_windows": 1712,
+      "single_window_hits": 0,
+      "single_window_fpr": 0.0,
+      "model_only_consec3_raw_hits": 0,
+      "model_only_3win_alerts": 0,
+      "files_with_model_only_alert": 0,
+      "firmware_gate_pass_windows": 0,
+      "firmware_3win_alerts": 0,
+      "files_with_firmware_alert": 0,
+      "per_file": [
+        {
+          "parent_id": "golden::tiktok_1",
+          "windows": 238,
+          "single_window_hits": 0,
+          "max_conf": 0.414062,
+          "mean_conf": 0.069459,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_10",
+          "windows": 97,
+          "single_window_hits": 0,
+          "max_conf": 0.105469,
+          "mean_conf": 0.022431,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_11",
+          "windows": 34,
+          "single_window_hits": 0,
+          "max_conf": 0.058594,
+          "mean_conf": 0.022518,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_2",
+          "windows": 364,
+          "single_window_hits": 0,
+          "max_conf": 0.195312,
+          "mean_conf": 0.021227,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_3",
+          "windows": 59,
+          "single_window_hits": 0,
+          "max_conf": 0.117188,
+          "mean_conf": 0.02549,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_4",
+          "windows": 87,
+          "single_window_hits": 0,
+          "max_conf": 0.101562,
+          "mean_conf": 0.030711,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_5",
+          "windows": 448,
+          "single_window_hits": 0,
+          "max_conf": 0.125,
+          "mean_conf": 0.033909,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_6",
+          "windows": 38,
+          "single_window_hits": 0,
+          "max_conf": 0.035156,
+          "mean_conf": 0.015831,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_7",
+          "windows": 29,
+          "single_window_hits": 0,
+          "max_conf": 0.144531,
+          "mean_conf": 0.0493,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_8",
+          "windows": 56,
+          "single_window_hits": 0,
+          "max_conf": 0.074219,
+          "mean_conf": 0.017997,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        },
+        {
+          "parent_id": "golden::tiktok_9",
+          "windows": 262,
+          "single_window_hits": 0,
+          "max_conf": 0.152344,
+          "mean_conf": 0.027299,
+          "model_only_consec3_raw_hits": 0,
+          "model_only_3win_alerts": 0,
+          "firmware_gate_pass_windows": 0,
+          "firmware_max_consec_hits": 0,
+          "firmware_3win_alerts": 0
+        }
+      ]
+    }
+  }
+}

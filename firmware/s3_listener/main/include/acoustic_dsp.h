@@ -1,7 +1,8 @@
 #pragma once
-#include<stdint.h>
-#include<esp_err.h>
-
+#include <stdint.h>
+#include <stddef.h>
+#include <esp_err.h>
+#include<stddef.h>
 typedef struct{
     int8_t dbfs;
     uint16_t f0_hz;

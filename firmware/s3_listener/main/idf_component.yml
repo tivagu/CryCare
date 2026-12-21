@@ -16,3 +16,4 @@ dependencies:
   #   public: true
   espressif/esp-dsp: ^1.5.0
   espressif/esp-tflite-micro: ^1.3.1
+  espressif/mqtt: ^1.0.0

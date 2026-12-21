@@ -1,1 +1,11 @@
-idf_component_register(SRCS "main.c" "src/receive_from_s3.c" "src/buzzer_volume.c" INCLUDE_DIRS include)
+idf_component_register(
+    SRCS
+        "main.c"
+        "src/receive_from_s3.c"
+        "src/buzzer_volume.c"
+        "src/audio_alert.c"
+        "src/button_ctrl.c"
+    INCLUDE_DIRS
+        "include"
+        "."
+)

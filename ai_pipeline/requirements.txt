@@ -1,0 +1,15 @@
+tensorflow==2.15.1
+tensorflow-model-optimization==0.8.0
+numpy==1.26.4
+scipy==1.13.1
+librosa==0.11.0
+soundfile==0.14.0
+audioread==3.1.0
+scikit-learn==1.9.1
+pandas==3.0.6
+PyYAML==6.0.4
+joblib==1.6.0
+tqdm==4.70.1
+matplotlib==3.11.2
+yt-dlp==2026.12.6
+pytest==9.2.0
